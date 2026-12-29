@@ -1,0 +1,35 @@
+# Secrets — never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials.json
+secrets.json
+service-account*.json
+
+# Dependencies & builds
+node_modules/
+dist/
+build/
+.next/
+out/
+coverage/
+
+# Local data & backups
+*.local.json
+personal-jira-backup*.json
+data/
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
