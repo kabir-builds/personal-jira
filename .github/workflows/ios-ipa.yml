@@ -1,0 +1,30 @@
+name: Build iOS IPA (unsigned)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack Flutter source
+        run: |
+          unzip -o personal-jira-flutter.zip
+          cp -R personal-jira-flutter/. .
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - run: flutter build ios --release --no-codesign
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -r PersonalJira-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PersonalJira-unsigned-ipa
+          path: PersonalJira-unsigned.ipa
